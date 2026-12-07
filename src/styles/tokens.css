@@ -1,0 +1,58 @@
+:root,
+body[data-theme='dark'] {
+  --bg-page: #081116;
+  --bg-surface: #0f1b23;
+  --bg-elevated: #15242e;
+  --bg-grid-line: rgba(59, 232, 176, 0.055);
+
+  --ink-primary: #e6eff2;
+  --ink-secondary: #9cb2be;
+  --ink-muted: #6b8290;
+
+  --border-subtle: rgba(92, 225, 230, 0.14);
+  --border-strong: rgba(92, 225, 230, 0.3);
+
+  --accent-signal: #3be8b0;
+  --accent-signal-ink: #071412;
+  --accent-phosphor: #5ce1e6;
+  --accent-cobalt: #3c82e6;
+  --accent-ok: #3be8b0;
+  --accent-alert: #eb5e3e;
+
+  --shadow-hardware: 0 24px 64px rgba(0, 0, 0, 0.52);
+}
+
+body[data-theme='light'] {
+  --bg-page: #eef2f3;
+  --bg-surface: #e1e7ea;
+  --bg-elevated: #f7f9fa;
+  --bg-grid-line: rgba(17, 25, 30, 0.055);
+
+  --ink-primary: #11191e;
+  --ink-secondary: #40525d;
+  --ink-muted: #5d717d;
+
+  --border-subtle: rgba(17, 25, 30, 0.12);
+  --border-strong: rgba(30, 91, 184, 0.32);
+
+  --accent-signal: #1e5bb8;
+  --accent-signal-ink: #f5f9fc;
+  --accent-phosphor: #0a7a68;
+  --accent-cobalt: #1e5bb8;
+  --accent-ok: #137a52;
+  --accent-alert: #c84528;
+
+  --shadow-hardware: 0 20px 48px rgba(17, 25, 30, 0.1);
+}
+
+:root {
+  --font-display: 'Space Grotesk', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-chassis: 14px;
+  --radius-panel: 10px;
+  --radius-chip: 6px;
+
+  --ease-hardware: cubic-bezier(0.22, 1, 0.36, 1);
+}

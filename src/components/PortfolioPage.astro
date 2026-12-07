@@ -1,0 +1,62 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import TachikomaGuide from './TachikomaGuide';
+import HeroAndStory from '../sections/HeroAndStory.astro';
+import ActTwoSections from '../sections/ActTwoSections.astro';
+import { dictionaries, type Locale } from '../i18n/dictionaries';
+import { projects, type ProjectMediaItem } from '../data/projects';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = dictionaries[locale];
+
+const customModelPath = path.join(process.cwd(), 'public', 'models', 'tachikoma.glb');
+const hasCustomModel = fs.existsSync(customModelPath);
+
+// Scan public/projects/ for real screenshots or demo clips per project prefix
+const projectsDir = path.join(process.cwd(), 'public', 'projects');
+const imageExts = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif']);
+const videoExts = new Set(['.mp4', '.webm']);
+const projectMedia: Record<string, ProjectMediaItem[]> = {};
+
+if (fs.existsSync(projectsDir)) {
+  const files = fs.readdirSync(projectsDir).sort();
+  for (const proj of projects) {
+    const matches: ProjectMediaItem[] = [];
+    for (const file of files) {
+      const ext = path.extname(file).toLowerCase();
+      const base = path.basename(file, ext).toLowerCase();
+      if (base === proj.mediaPrefix || base.startsWith(`${proj.mediaPrefix}-`)) {
+        if (imageExts.has(ext)) {
+          matches.push({ type: 'image', src: `/projects/${file}` });
+        } else if (videoExts.has(ext)) {
+          matches.push({ type: 'video', src: `/projects/${file}` });
+        }
+      }
+    }
+    if (matches.length > 0) {
+      projectMedia[proj.id] = matches;
+    }
+  }
+}
+---
+
+<BaseLayout locale={locale}>
+  <Header locale={locale} nav={dict.nav} />
+  <main>
+    <HeroAndStory
+      hero={dict.hero}
+      transition={dict.transition}
+      story={dict.story}
+      hasCustomModel={hasCustomModel}
+    />
+    <ActTwoSections locale={locale} dict={dict} projectMedia={projectMedia} />
+  </main>
+  <TachikomaGuide client:idle guide={dict.guide} />
+</BaseLayout>

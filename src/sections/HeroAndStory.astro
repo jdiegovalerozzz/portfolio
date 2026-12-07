@@ -1,0 +1,145 @@
+---
+import type { Dictionary } from '../i18n/dictionaries';
+import GhostShellCanvas from '../components/three/GhostShellCanvas';
+
+interface Props {
+  hero: Dictionary['hero'];
+  transition: Dictionary['transition'];
+  story: Dictionary['story'];
+  hasCustomModel: boolean;
+}
+
+const { hero, transition, story, hasCustomModel } = Astro.props;
+---
+
+<section id="top" class="relative">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 pt-10 sm:pt-16 pb-20 lg:pb-28">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Left Narrative Column (Hero + Transition + Scrollytelling Beats) -->
+      <div class="lg:col-span-6 space-y-24 lg:space-y-32">
+        <!-- HERO -->
+        <div id="hero" class="min-h-[68vh] flex flex-col justify-center">
+          <div class="inline-flex items-start sm:items-center gap-2.5 font-mono-tech text-xs text-[var(--accent-signal)] mb-5">
+            <span class="w-2 h-2 mt-1 sm:mt-0 rounded-full bg-[var(--accent-signal)] shrink-0"></span>
+            <span>{hero.availability}</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl xl:text-[4.2rem] font-bold leading-[1.02] text-[var(--ink-primary)]">
+            {hero.name}
+          </h1>
+
+          <div class="mt-3 flex flex-wrap items-center gap-3 font-mono-tech text-sm text-[var(--accent-phosphor)]">
+            <span>{hero.role}</span>
+            <span class="text-[var(--ink-muted)]">·</span>
+            <span class="text-[var(--ink-secondary)]">{hero.handle}</span>
+          </div>
+
+          <p class="mt-7 text-xl sm:text-2xl font-medium leading-snug text-[var(--ink-primary)] max-w-[34ch]">
+            {hero.headline}
+          </p>
+
+          <p class="mt-4 text-base sm:text-lg leading-relaxed text-[var(--ink-secondary)] max-w-[54ch]">
+            {hero.summary}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#work" class="tactile-btn tactile-btn-primary">
+              <span>{hero.primaryCta}</span>
+            </a>
+            <a href="#contact" class="tactile-btn">
+              <span>{hero.secondaryCta}</span>
+            </a>
+          </div>
+
+          <div class="mt-12 font-mono-tech text-xs text-[var(--ink-muted)] flex items-center gap-2">
+            <span class="inline-block w-5 h-[1px] bg-[var(--accent-signal)]"></span>
+            <span>{hero.scrollPrompt}</span>
+          </div>
+        </div>
+
+        <!-- NARRATIVE TRANSITION BREATHER -->
+        <div class="py-12 sm:py-20 border-y border-[var(--border-subtle)]" data-reveal>
+          <h2 class="text-3xl sm:text-4xl font-bold leading-tight text-[var(--ink-primary)] max-w-[22ch]">
+            {transition.statement}
+          </h2>
+          <p class="mt-4 text-base text-[var(--ink-secondary)] max-w-[50ch] leading-relaxed">
+            {transition.sub}
+          </p>
+        </div>
+
+        <!-- SCROLLYTELLING STORY TIMELINE -->
+        <div id="story" class="space-y-8">
+          <div data-reveal>
+            <h2 class="text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
+              {story.heading}
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-[var(--ink-secondary)] max-w-[54ch]">
+              {story.intro}
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            {
+              story.milestones.map((m) => (
+                <article
+                  data-story-beat={m.beat}
+                  data-active="false"
+                  class="tactile-panel s9-frame p-6 sm:p-7 transition-all duration-300 data-[active=true]:border-[var(--accent-signal)] data-[active=true]:bg-[var(--bg-elevated)]"
+                >
+                  <div class="font-mono-tech text-xs text-[var(--accent-phosphor)]">
+                    {m.label}
+                  </div>
+
+                  <h3 class="mt-2.5 text-2xl font-bold text-[var(--ink-primary)]">{m.title}</h3>
+                  <p class="mt-3 text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">
+                    {m.summary}
+                  </p>
+
+                  {m.projectId && (
+                    <div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex justify-end">
+                      <button
+                        type="button"
+                        data-open-project={m.projectId}
+                        class="font-mono-tech text-xs text-[var(--accent-signal)] hover:underline cursor-pointer"
+                      >
+                        {story.inspectProject} ↗
+                      </button>
+                    </div>
+                  )}
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sticky 3D Stage -->
+      <div class="lg:col-span-6 lg:sticky lg:top-24">
+        <GhostShellCanvas
+          client:idle
+          modeLabels={hero.modeLabels}
+          modeShortNames={hero.modeShortNames}
+          caption={hero.instrumentCaption}
+          hasCustomModel={hasCustomModel}
+          modelUrl="/models/tachikoma.glb"
+          viewPodLabel={hero.viewPodLabel}
+          viewGlbLabel={hero.viewGlbLabel}
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const projectId = btn.getAttribute('data-open-project');
+      if (projectId) {
+        (window as unknown as { __pendingProjectId?: string }).__pendingProjectId = projectId;
+        window.dispatchEvent(
+          new CustomEvent('portfolio:open-project', { detail: { projectId } }),
+        );
+      }
+    });
+  });
+</script>

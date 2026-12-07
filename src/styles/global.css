@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    transition:
+      background-color 650ms var(--ease-hardware),
+      color 450ms ease;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-signal);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--accent-signal);
+    color: var(--accent-signal-ink);
+  }
+}
+
+.hardware-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tactile-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-chassis);
+  transition:
+    background-color 650ms var(--ease-hardware),
+    border-color 350ms ease,
+    transform 250ms var(--ease-hardware);
+}
+
+.tactile-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  transition:
+    background-color 650ms var(--ease-hardware),
+    border-color 350ms ease;
+}
+
+.tactile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-chip);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1;
+  padding: 0.78rem 1.15rem;
+  border: 1px solid var(--border-strong);
+  transition:
+    transform 160ms var(--ease-hardware),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+  cursor: pointer;
+}
+
+.tactile-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-signal);
+}
+
+.tactile-btn:active {
+  transform: translateY(0);
+}
+
+.tactile-btn-primary {
+  background-color: var(--accent-signal);
+  border-color: var(--accent-signal);
+  color: var(--accent-signal-ink);
+  font-weight: 500;
+}
+
+.tactile-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+/* Corner reticle accent for Section 9 cards without glitch noise */
+.s9-frame {
+  position: relative;
+}
+
+.s9-frame::before,
+.s9-frame::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: var(--accent-signal);
+  opacity: 0.55;
+}
+
+.s9-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  border-top-left-radius: var(--radius-chassis);
+}
+
+.s9-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  border-bottom-right-radius: var(--radius-chassis);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .tactile-panel,
+  .tactile-elevated,
+  .tactile-btn {
+    transition: none !important;
+  }
+
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+}

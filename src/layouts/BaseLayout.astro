@@ -1,0 +1,53 @@
+---
+import type { Locale } from '../i18n/dictionaries';
+import { dictionaries } from '../i18n/dictionaries';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = dictionaries[locale];
+const canonicalPath = locale === 'es' ? '/es/' : '/';
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#081116" />
+    <title>{dict.meta.title}</title>
+    <meta name="description" content={dict.meta.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang="en" href={new URL('/', Astro.site ?? 'https://jdiegovalero.me').href} />
+    <link rel="alternate" hreflang="es" href={new URL('/es/', Astro.site ?? 'https://jdiegovalero.me').href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site ?? 'https://jdiegovalero.me').href} />
+    <link rel="canonical" href={new URL(canonicalPath, Astro.site ?? 'https://jdiegovalero.me').href} />
+
+    <meta property="og:title" content={dict.meta.title} />
+    <meta property="og:description" content={dict.meta.description} />
+    <meta property="og:url" content={new URL(canonicalPath, Astro.site ?? 'https://jdiegovalero.me').href} />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-theme="dark" class="hardware-grid-bg antialiased">
+    <slot />
+
+    <script>
+      import { initChoreography } from '../scripts/choreography';
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initChoreography);
+      } else {
+        initChoreography();
+      }
+    </script>
+  </body>
+</html>
