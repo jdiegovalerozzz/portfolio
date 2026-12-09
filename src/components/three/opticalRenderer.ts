@@ -1,4 +1,4 @@
-export type InstrumentMode = 'hero' | 'roots' | 'warden' | 'visual-ai' | 'airtek';
+export type InstrumentMode = 'hero' | 'roots' | 'ai-workflows' | 'warden' | 'visual-ai' | 'airtek';
 
 const SEAFOAM = '#3BE8B0';
 const CYAN = '#5CE1E6';
@@ -61,6 +61,8 @@ export function renderOpticalScreen(
     drawOpticalScope(ctx, width, height, time, pointerX, pointerY);
   } else if (mode === 'roots') {
     drawSubstrateLayers(ctx, width, height, time);
+  } else if (mode === 'ai-workflows') {
+    drawAiWorkflows(ctx, width, height, time);
   } else if (mode === 'warden') {
     drawWardenPulse(ctx, width, height, time);
   } else if (mode === 'visual-ai') {
@@ -133,7 +135,7 @@ function drawOpticalScope(
 
   ctx.fillStyle = IVORY;
   ctx.font = '500 13px "IBM Plex Mono", monospace';
-  ctx.fillText('OPTICAL UNIT // READY', 44, 102);
+  ctx.fillText('TACHIKOMA // STANDBY', 44, 102);
 }
 
 function drawSubstrateLayers(
@@ -145,7 +147,7 @@ function drawSubstrateLayers(
   const layers = [
     { label: 'AUTH GATEWAY & BOUNDARIES', color: CYAN, speed: 1.4 },
     { label: 'DOMAIN SERVICES', color: SEAFOAM, speed: 2.0 },
-    { label: 'STREAMING & VECTOR INDEX', color: COBALT, speed: 1.2 },
+    { label: 'STREAMING & QUEUES', color: COBALT, speed: 1.2 },
     { label: 'STORAGE & TELEMETRY', color: IVORY, speed: 0.9 },
   ];
 
@@ -181,6 +183,66 @@ function drawSubstrateLayers(
   });
 }
 
+function drawAiWorkflows(
+  ctx: CanvasRenderingContext2D,
+  _width: number,
+  _height: number,
+  time: number,
+): void {
+  ctx.fillStyle = IVORY;
+  ctx.font = '500 15px "IBM Plex Mono", monospace';
+  ctx.fillText('AI WORKFLOWS // PIPELINE ORCHESTRATION', 44, 102);
+
+  const stages = [
+    { x: 110, y: 260, label: 'INGEST', color: CYAN },
+    { x: 265, y: 185, label: 'RETRIEVE', color: COBALT },
+    { x: 265, y: 335, label: 'VISION', color: SEAFOAM },
+    { x: 455, y: 260, label: 'GUARDRAIL', color: IVORY },
+    { x: 635, y: 260, label: 'DISPATCH', color: SEAFOAM },
+  ];
+
+  const links = [
+    [0, 1],
+    [0, 2],
+    [1, 3],
+    [2, 3],
+    [3, 4],
+  ];
+
+  links.forEach(([a, b], i) => {
+    const na = stages[a];
+    const nb = stages[b];
+    ctx.strokeStyle = 'rgba(92, 225, 230, 0.26)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(na.x, na.y);
+    ctx.lineTo(nb.x, nb.y);
+    ctx.stroke();
+
+    const t = (time * 0.65 + i * 0.18) % 1;
+    ctx.fillStyle = CYAN;
+    ctx.beginPath();
+    ctx.arc(na.x + (nb.x - na.x) * t, na.y + (nb.y - na.y) * t, 4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  stages.forEach((s) => {
+    ctx.fillStyle = '#081116';
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, 24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = s.color;
+    ctx.font = '500 11px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(s.label, s.x, s.y + 42);
+  });
+  ctx.textAlign = 'left';
+}
+
 function drawWardenPulse(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -189,7 +251,7 @@ function drawWardenPulse(
 ): void {
   ctx.fillStyle = IVORY;
   ctx.font = '600 18px "IBM Plex Mono", monospace';
-  ctx.fillText('WARDEN // RUNTIME TELEMETRY', 44, 102);
+  ctx.fillText('WARDEN // HTTP LOGGER', 44, 102);
 
   const bars = 26;
   const chartX = 44;
@@ -207,9 +269,9 @@ function drawWardenPulse(
   }
 
   const metrics = [
-    ['EVENT LOOP p95', '1.8 ms'],
-    ['HEAP PRESSURE', '42.4 %'],
-    ['ACTIVE ROUTES', '28 / OK'],
+    ['STORAGE', 'SQLite WAL'],
+    ['FIELDS', 'Masked'],
+    ['UI ROUTE', '/warden'],
   ];
   metrics.forEach(([k, v], idx) => {
     const x = 44 + idx * 232;
@@ -240,7 +302,7 @@ function drawVisualPerimeter(
 
   ctx.fillStyle = ALERT;
   ctx.font = '500 13px "IBM Plex Mono", monospace';
-  ctx.fillText('PERIMETER ZONE // OPTICAL MONITORING', 100, 142);
+  ctx.fillText('EDGE-PI-01 // OPTICAL MONITORING', 100, 142);
 
   const bx1 = width * 0.34 + Math.sin(time * 0.85) * 40 + px * 12;
   const by1 = height * 0.5 + Math.cos(time * 0.65) * 18 + py * 10;
@@ -248,7 +310,7 @@ function drawVisualPerimeter(
 
   const bx2 = width * 0.67 + Math.cos(time * 0.6) * 28;
   const by2 = height * 0.54 + Math.sin(time * 0.75) * 18;
-  drawTargetCorners(ctx, bx2, by2, 110, 118, 'ZONE_CHECK · 0.89', CYAN);
+  drawTargetCorners(ctx, bx2, by2, 110, 118, 'THRESHOLD · HIGH', CYAN);
 }
 
 function drawTargetCorners(
@@ -298,7 +360,7 @@ function drawCyberbrainRag(
   const nodes = [
     { x: 130, y: 260, label: 'AD AUTH', color: COBALT },
     { x: 300, y: 170, label: 'POLICY SCOPE', color: IVORY },
-    { x: 300, y: 345, label: 'INTERNAL TOOLS', color: IVORY },
+    { x: 300, y: 345, label: 'NET TOOLS', color: IVORY },
     { x: 490, y: 255, label: 'VECTOR CHUNKS', color: CYAN },
     { x: 650, y: 255, label: 'RAG ANSWER', color: SEAFOAM },
   ];

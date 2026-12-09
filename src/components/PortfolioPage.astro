@@ -4,6 +4,7 @@ import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import TachikomaGuide from './TachikomaGuide';
+import FloatingOpticalPod from './three/FloatingOpticalPod';
 import HeroAndStory from '../sections/HeroAndStory.astro';
 import ActTwoSections from '../sections/ActTwoSections.astro';
 import { dictionaries, type Locale } from '../i18n/dictionaries';
@@ -15,9 +16,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = dictionaries[locale];
-
-const customModelPath = path.join(process.cwd(), 'public', 'models', 'tachikoma.glb');
-const hasCustomModel = fs.existsSync(customModelPath);
 
 // Scan public/projects/ for real screenshots or demo clips per project prefix
 const projectsDir = path.join(process.cwd(), 'public', 'projects');
@@ -54,9 +52,9 @@ if (fs.existsSync(projectsDir)) {
       hero={dict.hero}
       transition={dict.transition}
       story={dict.story}
-      hasCustomModel={hasCustomModel}
     />
     <ActTwoSections locale={locale} dict={dict} projectMedia={projectMedia} />
   </main>
+  <FloatingOpticalPod client:idle />
   <TachikomaGuide client:idle guide={dict.guide} />
 </BaseLayout>

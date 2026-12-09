@@ -2,7 +2,7 @@ export type Locale = 'en' | 'es';
 
 export interface StoryMilestone {
   id: string;
-  beat: 'roots' | 'warden' | 'visual-ai' | 'airtek';
+  beat: 'roots' | 'ai-workflows' | 'warden' | 'visual-ai' | 'airtek';
   label: string;
   title: string;
   summary: string;
@@ -46,10 +46,7 @@ export interface Dictionary {
     secondaryCta: string;
     scrollPrompt: string;
     instrumentCaption: string;
-    viewPodLabel: string;
-    viewGlbLabel: string;
-    modeLabels: Record<'hero' | 'roots' | 'warden' | 'visual-ai' | 'airtek', string>;
-    modeShortNames: Record<'hero' | 'roots' | 'warden' | 'visual-ai' | 'airtek', string>;
+    modeLabels: Record<'hero' | 'roots' | 'ai-workflows' | 'warden' | 'visual-ai' | 'airtek', string>;
   };
   transition: {
     statement: string;
@@ -126,7 +123,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     meta: {
       title: 'Juan Diego Valero | Fullstack & AI Engineer',
       description:
-        'Portfolio of Juan Diego Valero (@jdiegovalero). Fullstack and AI Engineer building resilient backends, RAG assistants, computer vision security systems, and open-source observability.',
+        'Portfolio of Juan Diego Valero (@jdiegovalero). Fullstack and AI Engineer building backend APIs, AI workflows, RAG assistants, computer vision security, and open-source observability.',
     },
     nav: {
       story: 'Story',
@@ -142,33 +139,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
       name: 'Juan Diego Valero',
       handle: '@jdiegovalero',
       role: 'Fullstack & AI Engineer',
-      headline: 'Backend architecture, optical AI, and systems built beneath the surface.',
+      headline: 'Backend architecture, AI workflows, and systems built beneath the surface.',
       summary:
-        'Mostly forged in backend engineering: designing RAG assistants, real-time visual AI security pipelines, open-source monitoring middleware, and reliable web platforms.',
+        'Focused on backend engineering and applied AI workflows: building RAG assistants, real-time computer vision security pipelines, open-source monitoring middleware, and dependable web platforms.',
       primaryCta: 'Inspect Work',
       secondaryCta: 'Get in touch',
       scrollPrompt: 'Scroll to explore the systems',
       instrumentCaption: 'Pointer & scroll synced',
-      viewPodLabel: 'Optical Pod',
-      viewGlbLabel: 'Tachikoma 3D',
       modeLabels: {
         hero: 'Standby Telemetry',
         roots: 'Backend Core',
+        'ai-workflows': 'AI Engineering & Workflows',
         warden: 'Warden Logger',
         'visual-ai': 'Visual AI Security',
         airtek: 'Airtek Platform',
       },
-      modeShortNames: {
-        hero: 'Standby',
-        roots: 'Backend',
-        warden: 'Warden',
-        'visual-ai': 'Vision',
-        airtek: 'Airtek',
-      },
     },
     transition: {
       statement: 'Most of the real work happens beneath the interface.',
-      sub: 'Scroll down to trace the systems behind each build, from open-source runtime monitoring to applied AI.',
+      sub: 'Scroll down to trace the systems behind each build, from backend foundations and AI workflows to deployed platforms.',
     },
     story: {
       heading: 'Engineering Path & Core Work',
@@ -182,6 +171,14 @@ export const dictionaries: Record<Locale, Dictionary> = {
           title: 'Backend APIs, data integrity, and production discipline',
           summary:
             'My background is rooted in backend systems: designing explicit service boundaries, predictable latency, and codebases that remain clear months after launch.',
+        },
+        {
+          id: 'ai-workflows',
+          beat: 'ai-workflows',
+          label: 'AI Engineering',
+          title: 'AI engineering, RAG pipelines, and automated workflows',
+          summary:
+            'I build practical AI workflows with retrieval grounding, structured tool calling, permission scoping, and deterministic validation so models operate reliably in production.',
         },
         {
           id: 'warden',
@@ -302,7 +299,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     contact: {
       heading: 'Let’s build something solid.',
       subtitle:
-        'Available for backend engineering, RAG/AI systems, computer vision pipelines, and bespoke fullstack work.',
+        'Available for backend engineering, AI workflows, RAG systems, computer vision pipelines, and bespoke fullstack work.',
       copyEmail: 'Copy email',
       copiedEmail: 'Email copied',
       sendEmail: 'Send email',
@@ -333,7 +330,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     meta: {
       title: 'Juan Diego Valero | Fullstack & AI Engineer',
       description:
-        'Portafolio de Juan Diego Valero (@jdiegovalero). Desarrollador Fullstack e Ingeniero de IA especializado en backend, asistentes RAG, visión artificial y observabilidad open-source.',
+        'Portafolio de Juan Diego Valero (@jdiegovalero). Desarrollador Fullstack e Ingeniero de IA especializado en backend, flujos de IA, asistentes RAG, visión artificial y observabilidad open-source.',
     },
     nav: {
       story: 'Recorrido',
@@ -349,33 +346,25 @@ export const dictionaries: Record<Locale, Dictionary> = {
       name: 'Juan Diego Valero',
       handle: '@jdiegovalero',
       role: 'Fullstack & AI Engineer',
-      headline: 'Arquitectura backend, IA óptica y sistemas construidos bajo la superficie.',
+      headline: 'Arquitectura backend, flujos de IA y sistemas construidos bajo la superficie.',
       summary:
-        'Con base sólida en backend: diseño asistentes RAG en producción, pipelines de seguridad con visión artificial en tiempo real, middleware open-source de monitoreo y plataformas web confiables.',
+        'Enfocado en ingeniería backend y flujos de IA aplicada: diseño asistentes RAG en producción, pipelines de seguridad con visión artificial en tiempo real, middleware open-source de monitoreo y plataformas web confiables.',
       primaryCta: 'Ver proyectos',
       secondaryCta: 'Contactar',
       scrollPrompt: 'Haz scroll para explorar los sistemas',
       instrumentCaption: 'Cursor y scroll sincronizados',
-      viewPodLabel: 'Núcleo Óptico',
-      viewGlbLabel: 'Tachikoma 3D',
       modeLabels: {
         hero: 'Telemetría Base',
         roots: 'Núcleo Backend',
+        'ai-workflows': 'AI Engineering & Workflows',
         warden: 'Warden Logger',
         'visual-ai': 'Seguridad IA Visual',
         airtek: 'Plataforma Airtek',
       },
-      modeShortNames: {
-        hero: 'Base',
-        roots: 'Backend',
-        warden: 'Warden',
-        'visual-ai': 'Visión',
-        airtek: 'Airtek',
-      },
     },
     transition: {
       statement: 'La parte más importante ocurre debajo de la interfaz.',
-      sub: 'Sigue bajando para explorar la arquitectura detrás de cada desarrollo, desde monitoreo open-source hasta IA aplicada.',
+      sub: 'Sigue bajando para explorar la arquitectura detrás de cada desarrollo, desde bases backend y flujos de IA hasta sistemas desplegados.',
     },
     story: {
       heading: 'Recorrido Técnico & Proyectos',
@@ -389,6 +378,14 @@ export const dictionaries: Record<Locale, Dictionary> = {
           title: 'APIs backend, integridad de datos y rigor en producción',
           summary:
             'Mi experiencia nace en el desarrollo backend: límites claros entre servicios, latencia predecible y código mantenible meses después del despliegue.',
+        },
+        {
+          id: 'ai-workflows',
+          beat: 'ai-workflows',
+          label: 'Ingeniería de IA',
+          title: 'AI engineering, pipelines RAG y flujos automatizados',
+          summary:
+            'Diseño flujos prácticos de IA con recuperación documental (RAG), uso estructurado de herramientas, control de permisos y validación determinista para operar en producción.',
         },
         {
           id: 'warden',
@@ -509,7 +506,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     contact: {
       heading: 'Construyamos algo sólido.',
       subtitle:
-        'Disponible para desarrollo backend, sistemas RAG/IA, pipelines de visión artificial y proyectos fullstack a medida.',
+        'Disponible para desarrollo backend, flujos de IA, sistemas RAG, pipelines de visión artificial y proyectos fullstack a medida.',
       copyEmail: 'Copiar correo',
       copiedEmail: 'Correo copiado',
       sendEmail: 'Enviar correo',

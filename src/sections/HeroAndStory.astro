@@ -6,10 +6,9 @@ interface Props {
   hero: Dictionary['hero'];
   transition: Dictionary['transition'];
   story: Dictionary['story'];
-  hasCustomModel: boolean;
 }
 
-const { hero, transition, story, hasCustomModel } = Astro.props;
+const { hero, transition, story } = Astro.props;
 ---
 
 <section id="top" class="relative">
@@ -113,17 +112,13 @@ const { hero, transition, story, hasCustomModel } = Astro.props;
         </div>
       </div>
 
-      <!-- Right Sticky 3D Stage -->
+      <!-- Right Sticky 3D Tachikoma Stage -->
       <div class="lg:col-span-6 lg:sticky lg:top-24">
         <GhostShellCanvas
           client:idle
           modeLabels={hero.modeLabels}
-          modeShortNames={hero.modeShortNames}
           caption={hero.instrumentCaption}
-          hasCustomModel={hasCustomModel}
           modelUrl="/models/tachikoma.glb"
-          viewPodLabel={hero.viewPodLabel}
-          viewGlbLabel={hero.viewGlbLabel}
         />
       </div>
     </div>
